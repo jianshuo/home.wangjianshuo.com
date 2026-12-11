@@ -3,7 +3,7 @@
 {{ $sec := .Params.archivesection }}
 {{ $posts := where site.RegularPages "Type" $sec }}
 {{ range $posts.GroupByDate "2006" }}
-  <div class="archive-year">{{ .Key }}</div>
+  <div class="archive-year" id="y{{ .Key }}">{{ .Key }}</div>
   {{ range .Pages.GroupByDate "January" }}
     <div class="archive-month">{{ .Key }}</div>
     <ul class="post-list">
